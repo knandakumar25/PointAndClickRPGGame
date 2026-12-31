@@ -412,7 +412,10 @@ func _show_node(key: String) -> void:
 		)
 
 func _on_end_pressed() -> void:
-	get_tree().quit()
+	if OS.has_feature("web"):
+		get_tree().change_scene_to_file("res://main_menu.tscn")
+	else:
+		get_tree().quit()
 
 func _on_choice_pressed(next_key: String) -> void:
 	_show_node(next_key)
